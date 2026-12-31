@@ -1,2 +1,0 @@
-# WebApps
-ClinicLoomApps
