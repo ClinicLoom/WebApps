@@ -74,7 +74,9 @@ var APP = window.STORE_LINK;
   if (!route) {
     // Links such as ?go=portal open the customer sign-in page.
     var go = (/[?&]go=([a-z0-9-]{1,110})(&|$)/i.exec(location.search) || [])[1];
-    site.src = APP + (go ? '?go=' + go : ''); return;
+    // Campaign links end in ?via=k3x9f2-li, so your console can count them.
+    var via = (/[?&]via=([a-z0-9]{6}-(?:li|wa|em|ot))(&|$)/i.exec(location.search) || [])[1], ask = [go ? 'go=' + go : '', via ? 'via=' + via : ''].filter(String).join('&');
+    site.src = APP + (ask ? '?' + ask : ''); return;
   }
 
   var slug = route[1].toLowerCase(), app = route[2].toLowerCase(), back = route[3] === '/in', LINK = /^https:\/\/script\.google\.com\/(?:a\/)?(?:macros\/)?(?:[\w.-]+\/)?(?:macros\/)?s\/[\w-]+\/exec$/;
