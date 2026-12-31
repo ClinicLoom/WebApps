@@ -6,7 +6,7 @@
    YOUR WEBSITE LINK. This is the only line you ever change in this file.
    Apps Script, website project: Deploy > Manage deployments > Web app link (ends in /exec)
    ===================================================================== */
-window.STORE_LINK = 'https://script.google.com/a/macros/cliniclooms.com/s/AKfycbxsfXJMvsFLhQRe0DdeiEGIudm4tohejCokd7RgyHEo-tWcnpmfrl8jZzgORmR_KjRoGg/exec';
+window.STORE_LINK = 'https://script.google.com/macros/s/AKfycbxsfXJMvsFLhQRe0DdeiEGIudm4tohejCokd7RgyHEo-tWcnpmfrl8jZzgORmR_KjRoGg/exec';
 </script>
 <meta charset="UTF-8">
 <title>ClinicLoom</title>
