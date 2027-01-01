@@ -87,8 +87,9 @@ var APP = window.STORE_LINK;
   var ICON = { tasks: '2705', crm: '1f465', drug: '1f48a', billing: '1f4ca', leave: '1f4c5', ar: '1f4b0', auth: '1f4dd', cred: '1faaa', vob: '1f50d', refer: '1f91d', comply: '1f4cb' }, NAME = { ar: 'Denial & AR Desk', auth: 'Prior Auth Tracker', cred: 'Credentialing Desk', vob: 'Eligibility & VOB Desk', refer: 'Referral Desk', comply: 'Compliance Desk', tasks: 'Task Tracker', crm: 'Lead CRM', drug: 'Drug Stock Manager', billing: 'Billing Dashboard', leave: 'LeaveSync' };
   var clinic = slug.split('-').map(function (w) { return w.charAt(0).toUpperCase() + w.slice(1); }).join(' '), q = clean(route[4]), url = '', open = false, timer = 0;
   if (route[3] === '/team') q = 'team=1';
+  if (slug === 'clinic') clinic = NAME[app] || 'Your clinic';   // nobody is known yet: the app's own name
   function keep(k, v) { try { if (v === undefined) return localStorage.getItem('app:' + k) || ''; localStorage.setItem('app:' + k, v); } catch (e) {} return ''; }
-  function clean(v) { v = String(v || ''); return /^[\w=&%.~+#@:,;!*()\/-]{0,1500}$/.test(v) ? v.replace(/(^|&)(shell|signed)=[^&#]*/g, '') : ''; }
+  function clean(v) { v = String(v || ''); return /^[\w=&%.~+#@:,;!*()\/-]{0,1500}$/.test(v) ? v.replace(/(^|&)(shell|signed|direct)=[^&#]*/g, '') : ''; }
   function name() { return NAME[app] || 'your app'; }
   function el(t, x, c) { var e = document.createElement(t); if (x) e.textContent = x; if (c) e.className = c; return e; }
   /* ---- the screen ---- */
@@ -150,7 +151,7 @@ var APP = window.STORE_LINK;
     if (open) return;
     if (back || keep('own')) {
       keep('own', '1');
-      show(clinic, 'This browser keeps Google sign-in out of this page, so ' + name() + ' opens on its own.', [{ t: 'Open ' + name(), href: url + '?direct=1' }, { t: 'Try again', f: function () { load(); } }], 'Chrome or Edge on a computer works best. If you use more than one Google account, sign in with only your clinic account in this browser.');
+      show(clinic, 'This browser keeps Google sign-in out of this page, so ' + name() + ' opens on its own.', [{ t: 'Open ' + name(), href: url + '?direct=own' }, { t: 'Try again', f: function () { load(); } }], 'Chrome or Edge on a computer works best. If you use more than one Google account, sign in with only your clinic account in this browser.');
     } else show(clinic, 'Sign in with your clinic\u2019s Google account to open ' + name() + '.', [{ t: 'Continue with Google', f: signIn }, { t: 'Try again', f: function () { load(); } }], 'A small Google window opens, then you come back here. The first time, Google also asks you to allow the app.');
   }
   // Google signs people in only in a window of its own. This page stays open behind it.
@@ -181,7 +182,7 @@ var APP = window.STORE_LINK;
   }
 
   function find() {
-    head(clinic + ' \u00b7 ' + name()); loading(0);
+    head(clinic === name() ? clinic : clinic + ' \u00b7 ' + name()); loading(0);
     var old = keep(app); if (LINK.test(old)) { url = old; load(); }
     fetch(APP, { method: 'POST', body: JSON.stringify({ shell: app }) }).then(function (r) { return r.json(); }).then(function (r) {
       if (r.status === 'OK' && LINK.test(r.url)) { NAME[app] = String(r.name || name()).slice(0, 60); keep(app, r.url); if (r.url !== url) { url = r.url; load(); } return; }
